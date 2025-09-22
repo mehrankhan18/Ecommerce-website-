@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeParfum | Luxury Fragrances</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a0a0a;
+            color: #f8f8f8;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #d4af37;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: #f8f8f8;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #d4af37;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-icons i {
+            font-size: 20px;
+            color: #f8f8f8;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-icons i:hover {
+            color: #d4af37;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 40px;
+            max-width: 650px;
+        }
+
+        .hero-title {
+            font-size: 72px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 40px;
+            font-weight: 300;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .cta-button {
+            padding: 15px 40px;
+            background: transparent;
+            color: #f8f8f8;
+            border: 2px solid #d4af37;
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(50px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .cta-button:hover:before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 500px;
+            height: 600px;
+            z-index: 1;
+            opacity: 0;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.5));
+        }
+
+        /* Featured Products */
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin: 100px 0 60px;
+            color: #d4af37;
+            opacity: 0;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            padding: 0 40px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.5s, box-shadow 0.5s;
+            opacity: 0;
+            transform: translateY(50px);
+            position: relative;
+        }
+
+        .product-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(212, 175, 55, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .product-card:hover:before {
+            opacity: 1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .product-image {
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .product-price {
+            font-size: 24px;
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background: #d4af37;
+            color: #0a0a0a;
+            border: none;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #c19d2e;
+            transform: translateY(-2px);
+        }
+
+        /* Story Section */
+        .story {
+            padding: 150px 40px;
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .story-image {
+            flex: 1;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 15px;
+            opacity: 0;
+            transform: translateX(-100px);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-content {
+            flex: 1;
+            opacity: 0;
+            transform: translateX(100px);
+        }
+
+        .story-title {
+            font-size: 42px;
+            margin-bottom: 30px;
+            color: #d4af37;
+        }
+
+        .story-text {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 100px 40px;
+            text-align: center;
+            background: rgba(212, 175, 55, 0.1);
+            margin: 100px 0;
+            opacity: 0;
+        }
+
+        .newsletter-title {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #d4af37;
+        }
+
+        .newsletter-text {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #d4af37;
+            color: #f8f8f8;
+            font-size: 16px;
+        }
+
+        .newsletter-button {
+            padding: 15px 30px;
+            background: #d4af37;
+            color: #0a0a0a;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .newsletter-button:hover {
+            background: #c19d2e;
+        }
+
+        /* Footer */
+        footer {
+            padding: 80px 40px 40px;
+            background: #050505;
+            opacity: 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #d4af37;
+        }
+
+        .footer-column p, .footer-column a {
+            color: #aaa;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #d4af37;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons i {
+            font-size: 20px;
+            color: #f8f8f8;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-icons i:hover {
+            color: #d4af37;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #333;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Floating elements */
+        .floating-bottle {
+            position: absolute;
+            width: 150px;
+            height: 200px;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .bottle-1 {
+            top: 20%;
+            left: 5%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .bottle-2 {
+            top: 60%;
+            right: 8%;
+            animation: float 10s ease-in-out infinite 1s;
+        }
+
+        .bottle-3 {
+            bottom: 15%;
+            left: 15%;
+            animation: float 9s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* Mobile Navigation */
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: #f8f8f8;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 56px;
+            }
+            
+            .hero-image {
+                width: 400px;
+                height: 500px;
+            }
+            
+            .story {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .story-image, .story-content {
+                flex: none;
+                width: 100%;
+            }
+
+            .floating-bottle {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+            }
+            
+            .hero-content {
+                padding: 0 20px;
+            }
+            
+            .hero-title {
+                font-size: 42px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .hero-image {
+                position: relative;
+                margin-top: 40px;
+                right: auto;
+                top: auto;
+                transform: none;
+                width: 300px;
+                height: 350px;
+            }
+            
+            .products {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">LUXEPARFUM</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Shop</a>
+            <a href="#">Collections</a>
+            <a href="#">Our Story</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="nav-icons">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-shopping-cart"></i>
+            <i class="fas fa-user"></i>
+        </div>
+        <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Floating Bottle Elements -->
+    <img src="./a perpume.jpg"alt="Floating Bottle" class="floating-bottle bottle-1">
+    <img src="./b perpume.jpg" alt="Floating Bottle" class="floating-bottle bottle-2">
+    <img src="./c perpume.jpg" alt="Floating Bottle" class="floating-bottle bottle-3">
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div id="particles-js"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">ELEVATE YOUR ESSENCE</h1>
+            <p class="hero-subtitle">Discover our exclusive collection of luxury fragrances crafted with the finest ingredients from around the world.</p>
+            <button class="cta-button">Explore Scents</button>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1595425970377-2f8ded7c7b19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Luxe Perfume Bottle">
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <h2 class="section-title">Signature Collections</h2>
+    <div class="products">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="./1 perpume.jpg" alt="Noir Essence">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Noir Essence</h3>
+                <p class="product-description">A mysterious blend of oud, amber, and sandalwood.</p>
+                <div class="product-price">$129</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="./2perpume.jpg" alt="Golden Bloom">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Golden Bloom</h3>
+                <p class="product-description">A floral symphony of jasmine, rose, and peony.</p>
+                <div class="product-price">$115</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="./3 image.webp" alt="Azure Breeze">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Azure Breeze</h3>
+                <p class="product-description">Fresh citrus notes with marine accents and musk.</p>
+                <div class="product-price">$105</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Product 4 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="./4 perpume.jpg" alt="Velvet Rose">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Velvet Rose</h3>
+                <p class="product-description">Luxurious blend of Bulgarian rose and vanilla.</p>
+                <div class="product-price">$135</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Product 5 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="./5 perpume.jpg" alt="Midnight Oud">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Midnight Oud</h3>
+                <p class="product-description">Rich, woody notes of oud with hints of spice.</p>
+                <div class="product-price">$149</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Product 6 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="./6perpume.jpg" alt="Citrus Splash">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Citrus Splash</h3>
+                <p class="product-description">Zesty blend of lemon, bergamot, and orange.</p>
+                <div class="product-price">$95</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Product 7 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="./7perpume.jpg" alt="Vanilla Dream">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Vanilla Dream</h3>
+                <p class="product-description">Warm and comforting vanilla with caramel notes.</p>
+                <div class="product-price">$110</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Product 8 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="./8perpume.jpg" alt="Mystic Jasmine">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Mystic Jasmine</h3>
+                <p class="product-description">Exotic jasmine with white musk and sandalwood.</p>
+                <div class="product-price">$125</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Product 9 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="./9perpume.jpg" alt="Ocean Mist">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Ocean Mist</h3>
+                <p class="product-description">Fresh aquatic notes with sea salt and driftwood.</p>
+                <div class="product-price">$99</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Product 10 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="./10perpume.jpg" alt="Amber Nights">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Amber Nights</h3>
+                <p class="product-description">Warm amber with hints of vanilla and tonka bean.</p>
+                <div class="product-price">$139</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Product 11 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="./11 perpume.jpg" alt="Sandalwood Serenity">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Sandalwood Serenity</h3>
+                <p class="product-description">Earthy sandalwood with lavender and bergamot.</p>
+                <div class="product-price">$119</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Product 12 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="./12perpume.jpg" alt="Lavender Fields">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Lavender Fields</h3>
+                <p class="product-description">Calming lavender with hints of mint and lemon.</p>
+                <div class="product-price">$109</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Product 13 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="./13perpume.jpg" alt="Spice Route">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Spice Route</h3>
+                <p class="product-description">Exotic blend of cinnamon, cardamom, and clove.</p>
+                <div class="product-price">$125</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Product 14 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="./14 perpume.jpg" alt="Mountain Air">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Mountain Air</h3>
+                <p class="product-description">Crisp alpine notes with pine and fresh ozone.</p>
+                <div class="product-price">$99</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        
+        <!-- Product 15 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="./15perpume.jpg" alt="Golden Amber">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Golden Amber</h3>
+                <p class="product-description">Luxurious amber with hints of vanilla and resin.</p>
+                <div class="product-price">$145</div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Section -->
+    <section class="story">
+        <div class="story-image">
+            <img src="./16perpume.jpg" alt="Perfume Crafting">
+        </div>
+        <div class="story-content">
+            <h2 class="story-title">Our Artisanal Legacy</h2>
+            <p class="story-text">For over three decades, LuxeParfum has been crafting exceptional fragrances that capture the essence of luxury. Each bottle is a testament to our commitment to quality, sustainability, and the art of perfumery.</p>
+            <p class="story-text">Our master perfumers travel the globe to source the finest ingredients, creating scents that tell a story and evoke emotion with every spray.</p>
+            <button class="cta-button">Discover Our Story</button>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <h2 class="newsletter-title">Join the Luxe Society</h2>
+        <p class="newsletter-text">Subscribe to our newsletter for exclusive offers, fragrance tips, and early access to new collections.</p>
+        <form class="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="Your Email Address">
+            <button type="submit" class="newsletter-button">Subscribe</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>LUXEPARFUM</h3>
+                <p>Elevating your fragrance experience with luxury scents crafted to perfection.</p>
+                <div class="social-icons">
+                   <a href="https://www.instagram.com/mehrankhan18522025/"><i   class="fab fa-instagram" > </i></a> 
+                    <a href="https://www.facebook.com/profile.php?id=61553566554528"><i class="fab fa-facebook-f" ></i></a>
+                   <a href="https://www.pinterest.com/mehrandevolper/fiver/"> <i class="fab fa-pinterest"></i></a>
+                    <a href="https://www.tiktok.com/@mehran_khan312 ">
+                        <i class="fab fa-tiktok"></i>
+                    </i>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Shop</h3>
+                <a href="#">All Fragrances</a>
+                <a href="#">Men's Collection</a>
+                <a href="#">Women's Collection</a>
+                <a href="#">Unisex Scents</a>
+                <a href="#">Limited Editions</a>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <a href="#">Shipping & Returns</a>
+                <a href="#">Fragrance Guide</a>
+                <a href="#">FAQs</a>
+                <a href="https://web.whatsapp.com/">Contact Us</a>
+                <a href="#">Track Order</a>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <p>03285027351</p>
+                <p>info@mehrankhan1852@gmail.com</p>
+                <p>Mehran khan<br>peshawar</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2023 LuxeParfum. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize particles.js
+        document.addEventListener('DOMContentLoaded', function() {
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: "#d4af37" },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.5, random: true },
+                    size: { value: 3, random: true },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: "#d4af37",
+                        opacity: 0.4,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: "none",
+                        random: true,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { enable: true, mode: "repulse" },
+                        onclick: { enable: true, mode: "push" },
+                        resize: true
+                    }
+                },
+                retina_detect: true
+            });
+
+            // GSAP Animations
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero section animations
+            const heroTl = gsap.timeline();
+            heroTl.to(".hero-title", {
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                ease: "power3.out"
+            }).to(".hero-subtitle", {
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                ease: "power3.out"
+            }, "-=0.8").to(".cta-button", {
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                ease: "power3.out"
+            }, "-=0.8").to(".hero-image", {
+                opacity: 1,
+                duration: 1.5,
+                ease: "power2.out"
+            }, "-=0.8");
+
+            // Section title animation
+            gsap.to(".section-title", {
+                opacity: 1,
+                scrollTrigger: {
+                    trigger: ".section-title",
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                },
+                duration: 1,
+                y: 0
+            });
+
+            // Product card animations
+            gsap.utils.toArray(".product-card").forEach((card, i) => {
+                gsap.to(card, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 85%",
+                        toggleActions: "play none none none"
+                    },
+                    delay: i * 0.1
+                });
+            });
+
+            // Story section animations
+            gsap.to(".story-image", {
+                opacity: 1,
+                x: 0,
+                duration: 1.2,
+                scrollTrigger: {
+                    trigger: ".story",
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                }
+            });
+
+            gsap.to(".story-content", {
+                opacity: 1,
+                x: 0,
+                duration: 1.2,
+                scrollTrigger: {
+                    trigger: ".story",
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                }
+            });
+
+            // Newsletter animation
+            gsap.to(".newsletter", {
+                opacity: 1,
+                scrollTrigger: {
+                    trigger: ".newsletter",
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                },
+                duration: 1,
+                y: 0
+            });
+
+            // Footer animation
+            gsap.to("footer", {
+                opacity: 1,
+                scrollTrigger: {
+                    trigger: "footer",
+                    start: "top 95%",
+                    toggleActions: "play none none none"
+                },
+                duration: 1
+            });
+
+            // Parallax effect for hero image
+            gsap.to(".hero-image", {
+                y: -50,
+                scrollTrigger: {
+                    trigger: ".hero",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+
+            // Hover effect for product cards
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    gsap.to(card, {
+                        scale: 1.03,
+                        duration: 0.3,
+                        ease: "power1.out"
+                    });
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, {
+                        scale: 1,
+                        duration: 0.3,
+                        ease: "power1.out"
+                    });
+                });
+            });
+
+            // Text animation for hero title
+            const heroTitle = document.querySelector('.hero-title');
+            const originalText = heroTitle.textContent;
+            heroTitle.textContent = '';
+
+            let chars = originalText.split('');
+            chars.forEach((char, i) => {
+                let span = document.createElement('span');
+                span.textContent = char;
+                span.style.opacity = '0';
+                span.style.display = 'inline-block';
+                heroTitle.appendChild(span);
+
+                gsap.to(span, {
+                    opacity: 1,
+                    duration: 0.05,
+                    delay: i * 0.05,
+                    ease: "power2.out"
+                });
+            });
+
+            // Floating bottle animation
+            gsap.to(".bottle-1", {
+                y: 20,
+                rotation: 5,
+                duration: 5,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+
+            gsap.to(".bottle-2", {
+                y: -15,
+                rotation: -3,
+                duration: 4,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut",
+                delay: 0.5
+            });
+
+            gsap.to(".bottle-3", {
+                y: 10,
+                rotation: 2,
+                duration: 6,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut",
+                delay: 1
+            });
+        });
+    </script>
+</body>
+</html>
